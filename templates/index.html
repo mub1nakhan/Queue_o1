@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Queue{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden py-24 text-center">
+
+    <div class="absolute inset-0 bg-gradient-to-r from-indigo-50 via-white to-blue-50 -z-10"></div>
+
+    <h1 class="text-6xl font-extrabold mb-6 leading-tight">
+        Smart Queue Platform
+    </h1>
+
+    <p class="text-gray-500 text-xl max-w-2xl mx-auto mb-10">
+        Shifoxona, salon, bank yoki xizmat markazlari uchun
+        zamonaviy onlayn navbat va bron tizimi
+    </p>
+
+    <!-- SEARCH -->
+    <div class="flex justify-center">
+        <div class="bg-white shadow-xl rounded-2xl p-3 flex w-[600px]">
+            <input type="text"
+                   placeholder="Joy nomini qidiring..."
+                   class="flex-1 outline-none px-4 text-lg">
+            <button class="bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 transition">
+                Qidirish
+            </button>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- CATEGORY SECTION -->
+<section class="max-w-7xl mx-auto px-6 py-16">
+
+    <h2 class="text-3xl font-bold mb-10 text-center">
+        Kategoriyalar
+    </h2>
+
+    <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-6">
+
+        <a href="#" class="category-card">🏥<span>Shifoxona</span></a>
+        <a href="#" class="category-card">💇<span>Salon</span></a>
+        <a href="#" class="category-card">🏦<span>Bank</span></a>
+        <a href="#" class="category-card">⛽<span>Zapravka</span></a>
+        <a href="#" class="category-card">🍽<span>Restoran</span></a>
+
+    </div>
+
+</section>
+
+
+<!-- POPULAR PLACES -->
+<section class="bg-gray-50 py-20">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<h2 class="text-3xl font-bold mb-10 text-center">
+    Mashhur joylar
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+    <div class="place-card">
+        <h3>Anor Bank</h3>
+        <p>Chilonzor filiali</p>
+        <button>Navbat olish</button>
+    </div>
+
+    <div class="place-card">
+        <h3>Beauty House</h3>
+        <p>Yunusobod</p>
+        <button>Bron qilish</button>
+    </div>
+
+    <div class="place-card">
+        <h3>MedLine Clinic</h3>
+        <p>Toshkent markazi</p>
+        <button>Navbat olish</button>
+    </div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="py-20 text-center max-w-6xl mx-auto">
+
+<h2 class="text-3xl font-bold mb-14">
+    Qanday ishlaydi?
+</h2>
+
+<div class="grid md:grid-cols-3 gap-10">
+
+<div class="step">
+    <div>🔎</div>
+    <h3>Joyni tanlang</h3>
+    <p>Xizmat yoki tashkilotni qidiring</p>
+</div>
+
+<div class="step">
+    <div>🎫</div>
+    <h3>Navbat oling</h3>
+    <p>Online ticket yarating</p>
+</div>
+
+<div class="step">
+    <div>📢</div>
+    <h3>Chaqiruvni kuting</h3>
+    <p>Bildirishnoma orqali chaqirilasiz</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="bg-indigo-600 text-white text-center py-20">
+
+<h2 class="text-4xl font-bold mb-6">
+    Biznesingiz uchun Smart Queue ishlating
+</h2>
+
+<a href="#" class="bg-white text-indigo-600 px-8 py-4 rounded-xl font-semibold hover:scale-105 transition">
+    Joy qo‘shish
+</a>
+
+</section>
+
+
+<style>
+
+/* CATEGORY */
+.category-card{
+    background:white;
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+    font-size:26px;
+    font-weight:600;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    transition:.35s;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.category-card span{
+    font-size:18px;
+}
+
+.category-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+
+/* PLACE CARD */
+.place-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+    transition:.3s;
+}
+
+.place-card:hover{
+    transform:translateY(-6px);
+}
+
+.place-card h3{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.place-card button{
+    margin-top:15px;
+    background:#4f46e5;
+    color:white;
+    padding:10px 18px;
+    border-radius:10px;
+}
+
+
+/* STEPS */
+.step div{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.step h3{
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+</style>
+
+{% endblock %}

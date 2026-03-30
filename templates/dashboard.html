@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold mb-8">
+Dashboard
+</h1>
+
+<div class="grid grid-cols-3 gap-6">
+
+<div class="bg-white rounded-2xl shadow p-6">
+<p class="text-gray-500">Active Queue</p>
+<h2 class="text-3xl font-bold">24</h2>
+</div>
+
+<div class="bg-white rounded-2xl shadow p-6">
+<p class="text-gray-500">Serving</p>
+<h2 class="text-3xl font-bold text-indigo-600">A12</h2>
+</div>
+
+<div class="bg-white rounded-2xl shadow p-6">
+<p class="text-gray-500">Completed</p>
+<h2 class="text-3xl font-bold">120</h2>
+</div>
+
+</div>
+
+{% endblock %}
