@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+<div class="glass rounded-2xl shadow-xl p-8">
+
+    <h1 class="text-3xl font-bold text-indigo-600">
+        Ticket {{ ticket.number }}
+    </h1>
+
+    <p class="text-gray-500 mt-2">
+        {{ ticket.service.name }}
+    </p>
+
+    <p class="text-gray-400 text-sm">
+        🏢 {{ ticket.service.branch.name }}
+    </p>
+
+
+    <!-- STATUS -->
+    <div class="mt-8 text-center">
+
+        <p class="text-gray-400 text-sm">Current Status</p>
+
+        <div class="text-2xl font-bold mt-2">
+
+            {% if ticket.status == "waiting" %}
+                ⏳ Kutilyapti
+            {% elif ticket.status == "called" %}
+                📢 Chaqirildi
+            {% elif ticket.status == "serving" %}
+                🛎 Xizmat ko‘rsatilmoqda
+            {% elif ticket.status == "done" %}
+                ✅ Tugatildi
+            {% else %}
+                ❌ Bekor qilindi
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- QUEUE INFO -->
+    <div class="grid grid-cols-2 gap-6 mt-10">
+
+        <div class="bg-white rounded-xl p-5 shadow-sm text-center">
+            <p class="text-gray-400 text-sm">People Ahead</p>
+            <p class="text-3xl font-bold text-indigo-600">
+                {{ people_ahead }}
+            </p>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 shadow-sm text-center">
+            <p class="text-gray-400 text-sm">Estimated Wait</p>
+            <p class="text-3xl font-bold text-indigo-600">
+                {{ estimated_time }} min
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- ACTION -->
+    <div class="mt-10">
+
+        {% if ticket.status == "waiting" %}
+        <a href="{% url 'cancel_ticket' ticket.id %}"
+           class="block text-center bg-red-500 text-white
+                  py-3 rounded-xl hover:bg-red-600 transition">
+            Cancel Queue
+        </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

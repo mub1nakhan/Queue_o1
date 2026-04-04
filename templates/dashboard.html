@@ -2,26 +2,165 @@
 
 {% block content %}
 
-<h1 class="text-3xl font-bold mb-8">
-Dashboard
-</h1>
+<div class="space-y-8">
 
-<div class="grid grid-cols-3 gap-6">
+    <!-- ================= PAGE TITLE ================= -->
+    <div>
+        <h1 class="text-3xl font-bold text-slate-800">
+            Dashboard
+        </h1>
+        <p class="text-gray-500">
+            SmartQueue tizimi statistikasi
+        </p>
+    </div>
 
-<div class="bg-white rounded-2xl shadow p-6">
-<p class="text-gray-500">Active Queue</p>
-<h2 class="text-3xl font-bold">24</h2>
-</div>
 
-<div class="bg-white rounded-2xl shadow p-6">
-<p class="text-gray-500">Serving</p>
-<h2 class="text-3xl font-bold text-indigo-600">A12</h2>
-</div>
+    <!-- ================= STAT CARDS ================= -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
 
-<div class="bg-white rounded-2xl shadow p-6">
-<p class="text-gray-500">Completed</p>
-<h2 class="text-3xl font-bold">120</h2>
-</div>
+        <!-- Branches -->
+        <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+            <p class="text-gray-500 text-sm">Branches</p>
+            <h2 class="text-3xl font-bold mt-2 text-indigo-600">
+                {{ branches }}
+            </h2>
+        </div>
+
+        <!-- Services -->
+        <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+            <p class="text-gray-500 text-sm">Services</p>
+            <h2 class="text-3xl font-bold mt-2 text-indigo-600">
+                {{ services }}
+            </h2>
+        </div>
+
+        <!-- Today Tickets -->
+        <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+            <p class="text-gray-500 text-sm">Today's Tickets</p>
+            <h2 class="text-3xl font-bold mt-2 text-green-600">
+                {{ today_tickets }}
+            </h2>
+        </div>
+
+        <!-- Waiting -->
+        <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+            <p class="text-gray-500 text-sm">Waiting Queue</p>
+            <h2 class="text-3xl font-bold mt-2 text-red-500">
+                {{ waiting }}
+            </h2>
+        </div>
+
+    </div>
+
+
+    <!-- ================= MAIN GRID ================= -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+
+        <!-- ===== LIVE QUEUE ===== -->
+        <div class="xl:col-span-2 bg-white rounded-2xl shadow p-6">
+
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-semibold">
+                    Live Queue
+                </h2>
+                <a href="#" class="text-indigo-600 text-sm hover:underline">
+                    View all
+                </a>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+
+                    <thead class="text-gray-500 border-b">
+                        <tr>
+                            <th class="text-left py-3">Ticket</th>
+                            <th class="text-left">Service</th>
+                            <th class="text-left">Status</th>
+                            <th class="text-left">Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y">
+
+                        {% for ticket in tickets %}
+                        <tr class="hover:bg-gray-50">
+
+                            <td class="py-3 font-semibold">
+                                {{ ticket.number }}
+                            </td>
+
+                            <td>
+                                {{ ticket.service.name }}
+                            </td>
+
+                            <td>
+                                <span class="px-3 py-1 rounded-full text-xs
+                                    {% if ticket.status == 'waiting' %}
+                                        bg-yellow-100 text-yellow-700
+                                    {% elif ticket.status == 'called' %}
+                                        bg-blue-100 text-blue-700
+                                    {% elif ticket.status == 'serving' %}
+                                        bg-indigo-100 text-indigo-700
+                                    {% elif ticket.status == 'done' %}
+                                        bg-green-100 text-green-700
+                                    {% else %}
+                                        bg-red-100 text-red-700
+                                    {% endif %}
+                                ">
+                                    {{ ticket.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td class="text-gray-500">
+                                {{ ticket.created_at|time:"H:i" }}
+                            </td>
+
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center py-6 text-gray-400">
+                                No tickets yet
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+
+        <!-- ===== NOTIFICATIONS ===== -->
+        <div class="bg-white rounded-2xl shadow p-6">
+
+            <h2 class="text-lg font-semibold mb-4">
+                Notifications
+            </h2>
+
+            <div class="space-y-4">
+
+                {% for n in notifications %}
+                    <div class="p-4 bg-indigo-50 rounded-xl">
+                        <p class="text-sm text-slate-700">
+                            {{ n.message }}
+                        </p>
+                        <span class="text-xs text-gray-400">
+                            {{ n.created_at|timesince }} ago
+                        </span>
+                    </div>
+                {% empty %}
+                    <p class="text-gray-400 text-sm">
+                        No notifications
+                    </p>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 

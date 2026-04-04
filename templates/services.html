@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-slate-800">
+        Services 🛎
+    </h1>
+    <p class="text-gray-500 text-sm">
+        Mavjud barcha xizmatlar
+    </p>
+</div>
+
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+{% for service in services %}
+
+<a href="{% url 'service_detail' service.id %}"
+   class="glass p-6 rounded-2xl shadow-lg
+          hover:shadow-xl hover:-translate-y-1
+          transition block">
+
+    <div class="flex justify-between items-start">
+
+        <div>
+            <h3 class="text-lg font-semibold text-indigo-600">
+                {{ service.name }}
+            </h3>
+
+            <p class="text-gray-500 text-sm mt-2">
+                🏢 {{ service.branch.name }}
+            </p>
+        </div>
+
+        <span class="text-xs bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full">
+            {{ service.fduration }}
+        </span>
+
+    </div>
+
+    <div class="mt-5 text-sm text-gray-400">
+        Click to view details →
+    </div>
+
+</a>
+
+{% empty %}
+
+<p>No services found</p>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

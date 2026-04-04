@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold mb-8">Businesses</h1>
+
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+{% for branch in branches%}
+<a href="{% url 'branch_detail' branch.id %}"
+   class="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition block">
+
+    <h2 class="text-xl font-bold text-indigo-600">
+        {{ branch.name }}
+    </h2>
+
+    <p class="text-gray-500 mt-2">
+        📍 {{ branch.address }}
+    </p>
+
+    <p class="text-sm text-gray-400 mt-4">
+        {{ branch.get_services_count }} services
+    </p>
+
+</a>
+{% endfor %}
+
+</div>
+
+{% endblock %}
