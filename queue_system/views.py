@@ -129,19 +129,19 @@ def logout_view(request: HttpRequest):
 
 def register_view(request):
     if request.method == "POST":
-        username = request.POST("username")
-        password1 = request.POST("password1")
-        password2 = request.POST("password2")
-        phone_number = request.POST("phone_number")
+        username = request.POST.get("username")
+        password1 = request.POST.get("password1")
+        password2 = request.POST.get("password2")
+        phone_number = request.POST.get("phone_number")
 
         
         if User.objects.filter(username=username).exists():
-            messages.error('Bunday username allaqachon mavjud...')
-            return redirect(request, 'register')
+            messages.error(request, 'Bunday username allaqachon mavjud...')
+            return redirect('register')
         
         if password1 != password2:
-            messages.error('Parollar bir biriga mos emas🥲')
-            return redirect(request, 'register')
+            messages.error(request,'Parollar bir biriga mos emas🥲')
+            return redirect('register')
         
         
         user = User.objects.create_user(
@@ -150,7 +150,7 @@ def register_view(request):
         )
         
         login(request, user)
-        return redirect(request, 'dashboard')
+        return redirect('dashboard')
     return render(request, 'register.html')
 
 
